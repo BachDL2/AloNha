@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nhà dành cho bạn</title><style>
+body{margin:0;background:#f1f5f9;font:15px system-ui,sans-serif;color:#0f172a}header{background:#0f172a;color:#fff;padding:16px}h1{font-size:19px;margin:0 0 4px}
+[hidden]{display:none!important}#home{max-width:640px;margin:auto;padding:14px}#w{width:100%;padding:14px;font-size:17px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#g a{background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:#0f172a;box-shadow:0 1px 5px #0002;font-weight:700}#g small{display:block;font-weight:400;color:#64748b;margin-top:4px}#back{color:#93c5fd;display:inline-block;margin-top:8px}main{max-width:980px;margin:auto;padding:10px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}article{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #0002}
+.p{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.p img{width:100%;flex:0 0 100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}.i{padding:12px}b.g{font-size:22px;color:#047857}
+nav{position:sticky;bottom:0;display:flex;gap:8px;padding:10px;background:#fffd}nav a{flex:1;text-align:center;padding:13px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}</style></head><body>
+<header><h1 id="t"></h1><div id="l"></div><a id="back" href="#" hidden>‹ Chọn khu vực, mức giá khác</a></header><section id="home" hidden><select id="w"></select><div id="g"></div></section><main id="m"></main><nav id="n"></nav><script>
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
+onhashchange=()=>location.reload();(async()=>{try{let d;const h=location.hash.slice(1);
+const call=sdt=>{const p=String(sdt||'').replace(/\D/g,'');if(p)$('n').innerHTML='<a style="background:#16a34a" href="tel:'+p+'">Gọi ngay</a><a style="background:#2563eb" href="https://zalo.me/'+p+'">Nhắn Zalo</a>'};
+if(!h){const m=await (await fetch('k/mucluc.json',{cache:'no-store'})).json();$('t').textContent=m.ten||'Nhà đang bán';$('l').textContent='Chọn phường và mức giá anh/chị quan tâm';call(m.sdt);
+const wards=[...new Set(m.ds.map(x=>x[1]))];$('w').innerHTML=wards.map(x=>'<option>'+esc(x)+'</option>').join('');
+const show=()=>{try{sessionStorage.setItem('phuong',$('w').value)}catch(e){}$('g').innerHTML=m.ds.filter(x=>x[1]===$('w').value).map(x=>'<a href="#k='+esc(x[0])+'">'+(x[2]?x[2]+' – '+x[3]+' tỷ':'Dưới '+x[3]+' tỷ')+'<small>'+x[4]+' căn</small></a>').join('')};
+try{const s=sessionStorage.getItem('phuong');if(wards.includes(s))$('w').value=s}catch(e){}$('w').onchange=show;show();$('home').hidden=false;return}
+$('back').hidden=false;
+if(h.startsWith('k=')){const k=h.slice(2).replace(/[^a-z0-9-]/g,''),r=await fetch('k/'+k+'.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();
+// đếm lượt mở; bỏ qua máy của chủ (đã đăng nhập web) và lần tải lại trong cùng phiên
+try{if(!localStorage.getItem('alonha_pw')&&!sessionStorage.getItem('dem_'+k)){sessionStorage.setItem('dem_'+k,'1');const t=new Date(Date.now()+7*36e5).toISOString().slice(0,10).replace(/-/g,'');
+for(const key of [k,'ngay-'+t])fetch('https://abacus.jasoncameron.dev/hit/bachdl2-alonha-qr/'+key,{keepalive:true}).catch(()=>{})}}catch(e){}}
+else{const s=atob(h.replace(/-/g,'+').replace(/_/g,'/')),u=Uint8Array.from(s,c=>c.charCodeAt(0));
+d=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+$('t').textContent=d.ten||'Nhà dành cho bạn';$('l').textContent=d.loi||'';
+$('m').innerHTML=d.ds.map(r=>'<article>'+(r.anh?'<div class="p">'+r.anh.filter(a=>a.startsWith('https://')).map(a=>'<img loading="lazy" src="'+esc(a)+'">').join('')+'</div>':'')+'<div class="i">'
++(r.gia?'<b class="g">'+esc(r.gia)+' tỷ</b>':'')+'<div><b>'+esc([r.duong,r.phuong].filter(Boolean).join(', '))+'</b></div><div>'+esc([r.dt&&r.dt+' m²',r.mt&&'Ngang '+r.mt+' m',r.tang,r.phaply].filter(Boolean).join(' · '))+'</div><small>Mã '+esc(r.ma)+'</small></div></article>').join('');
+const p=String(d.sdt||'').replace(/\D/g,'');if(p)$('n').innerHTML='<a style="background:#16a34a" href="tel:'+p+'">Gọi ngay</a><a style="background:#2563eb" href="https://zalo.me/'+p+'">Nhắn Zalo</a>'}
+catch(e){$('t').textContent='Link không đúng hoặc đã bị cắt bớt'}})();
+</script></body></html>
